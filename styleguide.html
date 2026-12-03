@@ -1,0 +1,213 @@
+<!doctype html>
+<!-- STYLEGUIDE : Eva — non indexé. Montre chaque classe partagée de src/input.css. -->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>MovieMate — Styleguide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="container-page flex flex-col gap-16 py-16">
+      <header class="flex flex-col gap-3">
+        <span class="eyebrow">Styleguide</span>
+        <h1 class="font-display text-5xl font-extrabold tracking-tight">
+          Classes partagées
+        </h1>
+        <p class="max-w-prose text-muted">
+          Tout ce qui est ici vient de <code>src/input.css</code>. Besoin d'une
+          classe en plus : message à Eva.
+        </p>
+      </header>
+
+      <section class="flex flex-col gap-5" aria-labelledby="sg-btn">
+        <h2 id="sg-btn" class="font-display text-2xl font-bold">Boutons</h2>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#" class="btn btn-primary">.btn .btn-primary</a>
+          <a href="#" class="btn btn-outline">.btn .btn-outline</a>
+          <a href="#" class="btn btn-primary btn-sm">.btn-sm</a>
+          <button type="button" class="btn btn-outline btn-sm">
+            &lt;button&gt; .btn-sm
+          </button>
+        </div>
+        <div
+          class="flex flex-wrap items-center gap-3 rounded-3xl bg-accent p-8"
+        >
+          <a href="#" class="btn btn-dark">.btn .btn-dark</a>
+          <a href="#" class="btn btn-light-outline">.btn .btn-light-outline</a>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#" class="btn btn-primary">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+            </svg>
+            Avec icône
+          </a>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-5" aria-labelledby="sg-text">
+        <h2 id="sg-text" class="font-display text-2xl font-bold">
+          Texte et liens
+        </h2>
+        <span class="eyebrow">.eyebrow</span>
+        <div
+          class="flex flex-wrap items-center gap-2 rounded-2xl border border-line p-3"
+        >
+          <a href="#" class="nav-link">.nav-link</a>
+          <a href="#" class="nav-link" aria-current="page"
+            >.nav-link[aria-current]</a
+          >
+        </div>
+        <div class="flex flex-wrap gap-6 text-sm">
+          <a href="#" class="footer-link">.footer-link</a>
+          <a href="#">lien par défaut</a>
+        </div>
+        <div
+          class="container-page rounded-2xl border border-dashed border-line-input py-4 text-sm text-subtle"
+        >
+          .container-page : 1152 px max, 24 px de marge
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-5" aria-labelledby="sg-avatar">
+        <h2 id="sg-avatar" class="font-display text-2xl font-bold">Avatars</h2>
+        <div class="flex flex-wrap items-center gap-4">
+          <span class="avatar bg-pink">E</span>
+          <span class="avatar bg-blue">T</span>
+          <span class="avatar bg-mint">L</span>
+          <div class="flex items-center rounded-3xl bg-surface-2 p-6">
+            <span class="avatar avatar-lg bg-pink">E</span>
+            <span class="avatar avatar-lg -ml-3.5 bg-blue">T</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-5" aria-labelledby="sg-colors">
+        <h2 id="sg-colors" class="font-display text-2xl font-bold">Couleurs</h2>
+        <ul
+          class="grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-3 text-sm"
+        >
+          <li class="rounded-xl border border-line bg-ink p-4">ink</li>
+          <li class="rounded-xl border border-line bg-surface p-4">surface</li>
+          <li class="rounded-xl border border-line bg-surface-2 p-4">
+            surface-2
+          </li>
+          <li class="rounded-xl border border-line bg-surface-3 p-4">
+            surface-3
+          </li>
+          <li class="rounded-xl bg-line p-4">line</li>
+          <li class="rounded-xl bg-line-strong p-4">line-strong</li>
+          <li class="rounded-xl bg-line-input p-4">line-input</li>
+          <li class="rounded-xl bg-cream p-4 text-ink">cream</li>
+          <li class="rounded-xl bg-muted p-4 text-ink">muted</li>
+          <li class="rounded-xl bg-subtle p-4 text-ink">subtle</li>
+          <li class="rounded-xl bg-faint p-4">faint</li>
+          <li class="rounded-xl bg-placeholder p-4 text-ink">placeholder</li>
+          <li class="rounded-xl bg-accent p-4 text-white">accent</li>
+          <li class="rounded-xl bg-accent-soft p-4 text-ink">accent-soft</li>
+          <li class="rounded-xl bg-pink p-4 text-ink">pink</li>
+          <li class="rounded-xl bg-blue p-4 text-ink">blue</li>
+          <li class="rounded-xl bg-mint p-4 text-ink">mint</li>
+        </ul>
+      </section>
+
+      <section class="flex flex-col gap-5" aria-labelledby="sg-anim">
+        <h2 id="sg-anim" class="font-display text-2xl font-bold">Animations</h2>
+        <p class="text-sm text-subtle">
+          Avec « réduire les animations » activé dans le système, tout s'arrête
+          et rien ne disparaît.
+        </p>
+        <div
+          class="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-6 text-sm"
+        >
+          <figure class="flex flex-col items-center gap-3">
+            <div class="flex h-28 items-center">
+              <div
+                class="h-24 w-16 rounded-xl bg-blue animate-swipe motion-reduce:animate-none"
+              ></div>
+            </div>
+            <figcaption>animate-swipe</figcaption>
+          </figure>
+          <figure class="flex flex-col items-center gap-3">
+            <div class="flex h-28 items-center">
+              <span
+                class="rounded-[10px] border-3 border-accent px-3 py-1 font-display text-xl font-extrabold text-accent animate-stamp motion-reduce:animate-none"
+              >
+                J'ADORE
+              </span>
+            </div>
+            <figcaption>animate-stamp</figcaption>
+          </figure>
+          <figure class="flex flex-col items-center gap-3">
+            <div class="flex h-28 items-center">
+              <span
+                class="size-16 rounded-full bg-accent animate-pulse-ring motion-reduce:animate-none"
+              ></span>
+            </div>
+            <figcaption>animate-pulse-ring</figcaption>
+          </figure>
+          <figure class="flex flex-col items-center gap-3">
+            <div class="flex h-28 items-center">
+              <span
+                class="rounded-2xl bg-cream px-4 py-3 font-semibold text-ink animate-float motion-reduce:animate-none"
+              >
+                Thomas a liké
+              </span>
+            </div>
+            <figcaption>animate-float</figcaption>
+          </figure>
+          <figure class="flex flex-col items-center gap-3">
+            <div class="flex h-28 items-center">
+              <span
+                class="size-16 rounded-2xl bg-mint animate-rise [animation-iteration-count:infinite] motion-reduce:animate-none"
+              ></span>
+            </div>
+            <figcaption>animate-rise (bouclée ici)</figcaption>
+          </figure>
+          <figure class="flex flex-col items-center gap-3">
+            <div class="flex h-28 items-center">
+              <span
+                class="size-16 rounded-2xl bg-pink animate-pop [animation-iteration-count:infinite] motion-reduce:animate-none"
+              ></span>
+            </div>
+            <figcaption>animate-pop (bouclée ici)</figcaption>
+          </figure>
+        </div>
+        <div
+          class="overflow-hidden border-y border-line py-4"
+          aria-hidden="true"
+        >
+          <div
+            class="flex w-max animate-marquee font-display text-2xl font-bold text-faint motion-reduce:animate-none"
+          >
+            <span class="pr-12">Past Lives</span><span class="pr-12">Dune</span
+            ><span class="pr-12">Aftersun</span
+            ><span class="pr-12">Perfect Days</span
+            ><span class="pr-12">Past Lives</span><span class="pr-12">Dune</span
+            ><span class="pr-12">Aftersun</span
+            ><span class="pr-12">Perfect Days</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

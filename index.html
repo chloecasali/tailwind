@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MovieMate — Le film parfait, choisi à plusieurs</title>
+    <meta
+      name="description"
+      content="Rassemble les films que tu veux voir dans des playlists, partage-les avec tes proches, puis swipez ensemble jusqu'au match."
+    />
+    <meta name="theme-color" content="#0F0E13" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <!-- HEADER : Eva — identique dans les 3 pages, sauf aria-current. Ne pas modifier : message à Eva. -->
+    <a
+      href="#contenu"
+      class="sr-only rounded-xl bg-cream px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50"
+    >
+      Aller au contenu
+    </a>
+    <header class="border-b border-line">
+      <nav
+        aria-label="Navigation principale"
+        class="container-page flex flex-wrap items-center justify-between gap-4 py-5"
+      >
+        <a
+          href="/"
+          class="flex items-center gap-2.5 text-cream hover:text-cream"
+        >
+          <span
+            class="flex size-9 items-center justify-center rounded-[10px] bg-accent text-white"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="6" width="18" height="14" rx="2" />
+              <path d="M3 10h18M7 6l2-3M13 6l2-3" />
+            </svg>
+          </span>
+          <span
+            class="font-display text-[22px] font-extrabold tracking-[-0.5px]"
+            >MovieMate</span
+          >
+        </a>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="/" class="nav-link" aria-current="page">Accueil</a>
+          <a href="/fonctionnalites.html" class="nav-link">Fonctionnalités</a>
+          <a href="/contact.html" class="nav-link">Contact</a>
+          <a href="/#telecharger" class="btn btn-primary btn-sm ml-2"
+            >Télécharger l'app</a
+          >
+        </div>
+      </nav>
+    </header>
+    <!-- /HEADER -->
+
+    <main id="contenu">
+      <!-- CONTENU : Kerim — tout ce qui est dans <main> appartient au propriétaire de la page. -->
+    </main>
+
+    <!-- FOOTER : Eva — identique dans les 3 pages, sauf le lien de la page courante (retiré). -->
+    <footer class="border-t border-line">
+      <div
+        class="container-page flex flex-wrap items-center justify-between gap-5 py-12 text-sm text-subtle"
+      >
+        <span class="font-display text-xl font-extrabold text-cream"
+          >MovieMate</span
+        >
+        <nav aria-label="Pied de page" class="flex flex-wrap gap-6">
+          <a href="/fonctionnalites.html" class="footer-link"
+            >Fonctionnalités</a
+          >
+          <a href="/contact.html" class="footer-link">Contact</a>
+          <a href="#" class="footer-link">Mentions légales</a>
+          <a href="#" class="footer-link">Confidentialité</a>
+        </nav>
+        <span>© 2026 MovieMate</span>
+      </div>
+    </footer>
+    <!-- /FOOTER -->
+  </body>
+</html>

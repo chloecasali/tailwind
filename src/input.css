@@ -150,6 +150,10 @@
     @apply text-placeholder;
   }
 
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent-soft;
+  }
+
   /* Mouvement réduit : filet de sécurité global, en plus des motion-reduce: dans les pages. */
   @media (prefers-reduced-motion: reduce) {
     *,
@@ -162,6 +166,58 @@
   }
 }
 
-/* Classes partagées (.container-page, .btn, .nav-link…) : ajoutées par MM-02. */
+/* Classes partagées. Ordre important : une variante vient après la classe qu'elle modifie
+   (.btn avant .btn-sm). Le calque components passe devant le style de base de <a> :
+   ces classes gardent leur couleur au survol. Les utilitaires restent prioritaires. */
 @layer components {
+  .container-page {
+    @apply mx-auto max-w-6xl px-6;
+  }
+
+  /* Liens du header */
+  .nav-link {
+    @apply rounded-[10px] px-3.5 py-2.5 text-[15px] font-medium text-muted hover:text-accent-soft;
+  }
+  .nav-link[aria-current="page"] {
+    @apply font-semibold text-white hover:text-white;
+  }
+
+  /* Liens du footer */
+  .footer-link {
+    @apply text-muted hover:text-accent-soft;
+  }
+
+  /* Petit titre au-dessus d'un H1/H2 */
+  .eyebrow {
+    @apply text-sm font-bold tracking-[1.5px] text-accent uppercase;
+  }
+
+  /* Boutons (sur <a> ou <button>) */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-[14px] px-6 py-4 text-base font-bold
+      transition-[filter] hover:brightness-110;
+  }
+  .btn-sm {
+    @apply rounded-xl px-5 py-3 text-[15px];
+  }
+  .btn-primary {
+    @apply bg-accent text-white hover:text-white;
+  }
+  .btn-outline {
+    @apply border border-line-input text-cream hover:text-cream;
+  }
+  .btn-dark {
+    @apply bg-ink text-white hover:text-white;
+  }
+  .btn-light-outline {
+    @apply border-2 border-white text-white hover:text-white;
+  }
+
+  /* Avatars ronds (couleur en utilitaire : bg-pink, bg-blue, bg-mint) */
+  .avatar {
+    @apply flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-ink;
+  }
+  .avatar-lg {
+    @apply size-22 border-4 border-surface-2 font-display text-[32px] font-extrabold;
+  }
 }
