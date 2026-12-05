@@ -72,6 +72,35 @@
 
     <main id="contenu">
       <!-- CONTENU : Kerim — tout ce qui est dans <main> appartient au propriétaire de la page. -->
+
+      <!-- hero : texte à gauche, illustration à droite à partir de lg -->
+      <section
+        class="container-page grid gap-16 py-16 lg:grid-cols-5 lg:items-center lg:py-24"
+      >
+        <div class="lg:col-span-3">
+          <p
+            class="inline-flex items-center gap-2 rounded-full border border-line-input px-4 py-2 text-sm font-semibold text-muted"
+          >
+            <span class="size-2 rounded-full bg-accent"></span>
+            Fini les débats interminables du vendredi soir
+          </p>
+          <h1
+            class="mt-6 font-display text-5xl font-extrabold tracking-tight lg:text-6xl xl:text-7xl"
+          >
+            Le film parfait, choisi <span class="text-accent">à plusieurs</span>.
+          </h1>
+          <p class="mt-6 max-w-lg text-lg text-muted">
+            Rassemble les films que tu veux voir dans des playlists, partage-les
+            avec tes proches, puis swipez ensemble jusqu'au match.
+          </p>
+          <!-- id visé par le bouton « télécharger l'app » du header -->
+          <div id="telecharger" class="mt-8 flex flex-wrap gap-3">
+            <a href="#" class="btn btn-primary">Télécharger sur iPhone</a>
+            <a href="#" class="btn btn-outline">Sur Android</a>
+          </div>
+          <p class="mt-6 text-sm text-subtle">Gratuit · [DISPONIBILITÉ]</p>
+        </div>
+      </section>
     </main>
 
     <!-- FOOTER : Eva — identique dans les 3 pages, sauf le lien de la page courante (retiré). -->
