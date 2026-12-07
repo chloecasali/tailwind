@@ -112,9 +112,9 @@
               class="absolute inset-0 translate-x-5 rotate-3 rounded-3xl bg-amber-900"
             ></div>
 
-            <!-- carte du dessus -->
+            <!-- carte du dessus : part à droite puis revient, en boucle -->
             <div
-              class="absolute inset-0 flex flex-col overflow-hidden rounded-3xl bg-blue-900 shadow-2xl"
+              class="absolute inset-0 flex flex-col overflow-hidden rounded-3xl bg-blue-900 shadow-2xl animate-swipe motion-reduce:animate-none"
             >
               <div class="relative flex flex-1 flex-col justify-between p-6">
                 <div class="flex gap-1.5">
@@ -127,8 +127,9 @@
                     >Drame</span
                   >
                 </div>
+                <!-- pas de -rotate ici, l'animation penche déjà le tampon -->
                 <span
-                  class="absolute top-18 right-6 rounded-lg border-2 border-accent bg-ink/60 px-3.5 py-1.5 font-display text-3xl font-extrabold text-accent"
+                  class="absolute top-18 right-6 rounded-lg border-2 border-accent bg-ink/60 px-3.5 py-1.5 font-display text-3xl font-extrabold text-accent animate-stamp motion-reduce:animate-none"
                   >J'ADORE</span
                 >
                 <span
@@ -144,7 +145,7 @@
 
             <!-- bulle qui dépasse à gauche de la pile -->
             <div
-              class="absolute bottom-10 -left-6 flex items-center gap-2.5 rounded-2xl bg-cream py-3 pr-4 pl-3 text-ink shadow-2xl sm:-left-9"
+              class="absolute bottom-10 -left-6 flex items-center gap-2.5 rounded-2xl bg-cream py-3 pr-4 pl-3 text-ink shadow-2xl animate-float motion-reduce:animate-none sm:-left-9"
             >
               <span class="avatar bg-blue">T</span>
               <span class="text-sm font-semibold">Thomas a liké aussi</span>
