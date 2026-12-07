@@ -100,6 +100,57 @@
           </div>
           <p class="mt-6 text-sm text-subtle">Gratuit · [DISPONIBILITÉ]</p>
         </div>
+
+        <!-- illustration décorative, ignorée par les lecteurs d'écran -->
+        <div aria-hidden="true" class="flex justify-center lg:col-span-2">
+          <div class="relative h-96 w-64 sm:h-112 sm:w-80">
+            <!-- cartes du fond, penchées de chaque côté -->
+            <div
+              class="absolute inset-0 -translate-x-7 -rotate-6 rounded-3xl bg-teal-800"
+            ></div>
+            <div
+              class="absolute inset-0 translate-x-5 rotate-3 rounded-3xl bg-amber-900"
+            ></div>
+
+            <!-- carte du dessus -->
+            <div
+              class="absolute inset-0 flex flex-col overflow-hidden rounded-3xl bg-blue-900 shadow-2xl"
+            >
+              <div class="relative flex flex-1 flex-col justify-between p-6">
+                <div class="flex gap-1.5">
+                  <span
+                    class="rounded-full bg-black/35 px-3 py-1 text-xs font-semibold"
+                    >Romance</span
+                  >
+                  <span
+                    class="rounded-full bg-black/35 px-3 py-1 text-xs font-semibold"
+                    >Drame</span
+                  >
+                </div>
+                <span
+                  class="absolute top-18 right-6 rounded-lg border-2 border-accent bg-ink/60 px-3.5 py-1.5 font-display text-3xl font-extrabold text-accent"
+                  >J'ADORE</span
+                >
+                <span
+                  class="font-display text-5xl leading-none font-extrabold tracking-tight text-white/95"
+                  >PAST LIVES</span
+                >
+              </div>
+              <div class="flex flex-col gap-1 bg-ink/80 px-6 pt-4 pb-5">
+                <span class="font-display text-xl font-bold">Past Lives</span>
+                <span class="text-sm text-muted">2023 · 1h46 · Celine Song</span>
+              </div>
+            </div>
+
+            <!-- bulle qui dépasse à gauche de la pile -->
+            <div
+              class="absolute bottom-10 -left-6 flex items-center gap-2.5 rounded-2xl bg-cream py-3 pr-4 pl-3 text-ink shadow-2xl sm:-left-9"
+            >
+              <span class="avatar bg-blue">T</span>
+              <span class="text-sm font-semibold">Thomas a liké aussi</span>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
 
