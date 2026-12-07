@@ -87,7 +87,8 @@
           <h1
             class="mt-6 font-display text-5xl font-extrabold tracking-tight lg:text-6xl xl:text-7xl"
           >
-            Le film parfait, choisi <span class="text-accent">à plusieurs</span>.
+            Le film parfait, choisi
+            <span class="text-accent">à plusieurs</span>.
           </h1>
           <p class="mt-6 max-w-lg text-lg text-muted">
             Rassemble les films que tu veux voir dans des playlists, partage-les
@@ -114,7 +115,7 @@
 
             <!-- carte du dessus : part à droite puis revient, en boucle -->
             <div
-              class="absolute inset-0 flex flex-col overflow-hidden rounded-3xl bg-blue-900 shadow-2xl animate-swipe motion-reduce:animate-none"
+              class="absolute inset-0 flex animate-swipe flex-col overflow-hidden rounded-3xl bg-blue-900 shadow-2xl motion-reduce:animate-none"
             >
               <div class="relative flex flex-1 flex-col justify-between p-6">
                 <div class="flex gap-1.5">
@@ -129,7 +130,7 @@
                 </div>
                 <!-- pas de -rotate ici, l'animation penche déjà le tampon -->
                 <span
-                  class="absolute top-18 right-6 rounded-lg border-2 border-accent bg-ink/60 px-3.5 py-1.5 font-display text-3xl font-extrabold text-accent animate-stamp motion-reduce:animate-none"
+                  class="absolute top-18 right-6 animate-stamp rounded-lg border-2 border-accent bg-ink/60 px-3.5 py-1.5 font-display text-3xl font-extrabold text-accent motion-reduce:animate-none"
                   >J'ADORE</span
                 >
                 <span
@@ -139,13 +140,15 @@
               </div>
               <div class="flex flex-col gap-1 bg-ink/80 px-6 pt-4 pb-5">
                 <span class="font-display text-xl font-bold">Past Lives</span>
-                <span class="text-sm text-muted">2023 · 1h46 · Celine Song</span>
+                <span class="text-sm text-muted"
+                  >2023 · 1h46 · Celine Song</span
+                >
               </div>
             </div>
 
             <!-- bulle qui dépasse à gauche de la pile -->
             <div
-              class="absolute bottom-10 -left-6 flex items-center gap-2.5 rounded-2xl bg-cream py-3 pr-4 pl-3 text-ink shadow-2xl animate-float motion-reduce:animate-none sm:-left-9"
+              class="absolute bottom-10 -left-6 flex animate-float items-center gap-2.5 rounded-2xl bg-cream py-3 pr-4 pl-3 text-ink shadow-2xl motion-reduce:animate-none sm:-left-9"
             >
               <span class="avatar bg-blue">T</span>
               <span class="text-sm font-semibold">Thomas a liké aussi</span>
@@ -153,6 +156,85 @@
           </div>
         </div>
       </section>
+
+      <!-- bandeau de titres décoratif, sur toute la largeur -->
+      <div
+        aria-hidden="true"
+        class="overflow-hidden border-y border-line py-5.5"
+      >
+        <div class="flex w-max animate-marquee motion-reduce:animate-none">
+          <!-- l'espace est dans le pr-12 de chaque titre, pas dans un gap, pour que -50 % tombe pile sur la 2e liste -->
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Past Lives<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Dune<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Aftersun<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Perfect Days<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Anatomie d'une chute<span
+              class="size-2.5 rounded-full bg-accent"
+            ></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Le Règne animal<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Premier Contact<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Prisoners<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <!-- même liste une seconde fois : quand elle arrive au début, l'animation repart sans saut -->
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Past Lives<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Dune<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Aftersun<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Perfect Days<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Anatomie d'une chute<span
+              class="size-2.5 rounded-full bg-accent"
+            ></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Le Règne animal<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Premier Contact<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Prisoners<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+        </div>
+      </div>
     </main>
 
     <!-- FOOTER : Eva — identique dans les 3 pages, sauf le lien de la page courante (retiré). -->
