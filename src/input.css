@@ -1,0 +1,222 @@
+/* MovieMate — site vitrine
+   Thème Tailwind v4. Propriétaire : A.
+   Les noms de tokens sont le contrat de l'équipe : ne plus les renommer après le J1.
+   Besoin d'un token ou d'une classe ? Message à A. */
+
+@import "tailwindcss";
+@source "../site";
+
+@theme {
+  /* Typo */
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+
+  /* Couleurs (valeurs de la maquette) */
+  --color-ink: #0f0e13; /* fond */
+  --color-surface: #1b1922; /* cartes */
+  --color-surface-2: #1e1a26; /* blocs mis en avant */
+  --color-surface-3: #15141a; /* lignes de liste */
+  --color-line: #26232f;
+  --color-line-strong: #2f2c38;
+  --color-line-input: #3a3645;
+  --color-cream: #f4f0e8; /* texte */
+  --color-muted: #c9c5d2;
+  --color-subtle: #a39fae;
+  --color-faint: #6e6a7a;
+  --color-placeholder: #8c8898;
+  --color-accent: #ff0054; /* à trancher : #E0004A passe l'AA avec du blanc */
+  --color-accent-soft: #ff5c8d;
+  --color-pink: #ff8fb1;
+  --color-blue: #9db7ff;
+  --color-mint: #8fd3a8;
+
+  /* Animations : classes animate-swipe, animate-stamp, etc. */
+  --animate-swipe: swipe 4.5s ease-in-out infinite;
+  --animate-stamp: stamp 4.5s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-pulse-ring: pulse-ring 2s ease-in-out infinite;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-rise: rise 0.7s ease-out both;
+  --animate-pop: pop 0.45s ease-out both;
+
+  /* Keyframes recopiés de la maquette (mmSwipe, mmStamp, …).
+     Dans @theme, Tailwind ne les écrit dans style.css que si la classe animate-* est utilisée. */
+  @keyframes swipe {
+    0%,
+    35% {
+      transform: translateX(0) rotate(0);
+      opacity: 1;
+    }
+    55% {
+      transform: translateX(140%) rotate(18deg);
+      opacity: 0;
+    }
+    56% {
+      transform: translateX(0) rotate(0);
+      opacity: 0;
+    }
+    70%,
+    100% {
+      transform: translateX(0) rotate(0);
+      opacity: 1;
+    }
+  }
+
+  /* La rotation de -12° est ici : ne pas ajouter -rotate-12 sur le tampon. */
+  @keyframes stamp {
+    0%,
+    22% {
+      opacity: 0;
+      transform: scale(1.4) rotate(-12deg);
+    }
+    30%,
+    48% {
+      opacity: 1;
+      transform: scale(1) rotate(-12deg);
+    }
+    55%,
+    100% {
+      opacity: 0;
+      transform: scale(1) rotate(-12deg);
+    }
+  }
+
+  /* -50 % : la liste doit être doublée à l'identique, espacement en padding-right. */
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes pulse-ring {
+    0%,
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgb(255 0 84 / 0.55);
+    }
+    50% {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 22px rgb(255 0 84 / 0);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(-6deg);
+    }
+    50% {
+      transform: translateY(-12px) rotate(-6deg);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-ink font-sans text-cream antialiased;
+    overflow-x: clip; /* la carte swipe sort à translateX(140%) */
+  }
+
+  a {
+    @apply transition-colors hover:text-accent-soft;
+  }
+
+  ::placeholder {
+    @apply text-placeholder;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent-soft;
+  }
+
+  /* Mouvement réduit : filet de sécurité global, en plus des motion-reduce: dans les pages. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Classes partagées. Ordre important : une variante vient après la classe qu'elle modifie
+   (.btn avant .btn-sm). Le calque components passe devant le style de base de <a> :
+   ces classes gardent leur couleur au survol. Les utilitaires restent prioritaires. */
+@layer components {
+  .container-page {
+    @apply mx-auto max-w-6xl px-6;
+  }
+
+  /* Liens du header */
+  .nav-link {
+    @apply rounded-[10px] px-3.5 py-2.5 text-[15px] font-medium text-muted hover:text-accent-soft;
+  }
+  .nav-link[aria-current="page"] {
+    @apply font-semibold text-white hover:text-white;
+  }
+
+  /* Liens du footer */
+  .footer-link {
+    @apply text-muted hover:text-accent-soft;
+  }
+
+  /* Petit titre au-dessus d'un H1/H2 */
+  .eyebrow {
+    @apply text-sm font-bold tracking-[1.5px] text-accent uppercase;
+  }
+
+  /* Boutons (sur <a> ou <button>) */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-[14px] px-6 py-4 text-base font-bold transition-[filter] hover:brightness-110;
+  }
+  .btn-sm {
+    @apply rounded-xl px-5 py-3 text-[15px];
+  }
+  .btn-primary {
+    @apply bg-accent text-white hover:text-white;
+  }
+  .btn-outline {
+    @apply border border-line-input text-cream hover:text-cream;
+  }
+  .btn-dark {
+    @apply bg-ink text-white hover:text-white;
+  }
+  .btn-light-outline {
+    @apply border-2 border-white text-white hover:text-white;
+  }
+
+  /* Avatars ronds (couleur en utilitaire : bg-pink, bg-blue, bg-mint) */
+  .avatar {
+    @apply flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-ink;
+  }
+  .avatar-lg {
+    @apply size-22 border-4 border-surface-2 font-display text-[32px] font-extrabold;
+  }
+}
