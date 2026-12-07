@@ -1,4 +1,5 @@
 node_modules/
-./css/style.css
+site/css/style.css
 .netlify/
 .DS_Store
+.idea
