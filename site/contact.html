@@ -74,6 +74,461 @@
 
     <main id="contenu">
       <!-- CONTENU : Chloé — tout ce qui est dans <main> appartient au propriétaire de la page. -->
+
+      <!-- intro + canaux (MM-08) à gauche, formulaire (MM-09) à droite ; une seule colonne sous lg -->
+      <section
+        class="container-page grid items-start gap-12 pt-16 pb-24 md:pt-26 lg:grid-cols-[5fr_6fr] lg:pb-30"
+      >
+        <div class="flex flex-col gap-8">
+          <div class="flex flex-col gap-5">
+            <p class="eyebrow">Contact</p>
+            <h1
+              class="font-display text-4xl leading-none font-extrabold tracking-tight md:text-6xl"
+            >
+              Une question, un bug, une idée ?
+            </h1>
+            <p class="max-w-md text-lg leading-relaxed text-muted">
+              Écris à l'équipe MovieMate : on lit tous les messages et on te
+              répond sous 48&nbsp;h, du lundi au vendredi.
+            </p>
+          </div>
+
+          <!-- PLACEHOLDERS de la maquette (adresse, profil) : à remplacer quand on aura les vraies valeurs.
+               L'adresse reste lisible en texte : sans client mail configuré, mailto: ne fait rien. -->
+          <div class="flex flex-col gap-3">
+            <a
+              href="mailto:contact@exemple.fr"
+              class="flex items-center gap-3.5 rounded-[18px] border border-line bg-surface p-4 hover:border-line-input"
+            >
+              <span
+                class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent/14 text-accent-soft"
+              >
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m3 7 9 6 9-6" />
+                </svg>
+              </span>
+              <span class="flex flex-col gap-0.5">
+                <span class="text-[13px] text-subtle">Par e-mail</span>
+                <span class="font-semibold text-cream">contact@exemple.fr</span>
+              </span>
+            </a>
+            <a
+              href="https://www.instagram.com/moviemate.app"
+              class="flex items-center gap-3.5 rounded-[18px] border border-line bg-surface p-4 hover:border-line-input"
+            >
+              <span
+                class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent/14 text-accent-soft"
+              >
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M17.5 6.5h.01" />
+                </svg>
+              </span>
+              <span class="flex flex-col gap-0.5">
+                <span class="text-[13px] text-subtle">Sur Instagram</span>
+                <span class="font-semibold text-cream">@moviemate.app</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-line bg-surface p-6 md:p-8">
+          <!-- Validation : celle du navigateur (required, type="email"), avec ou sans JS.
+               Les messages sous les champs s'affichent en CSS avec :user-invalid (variante user-invalid:),
+               donc seulement après que la personne a touché au champ ou tenté d'envoyer.
+               Envoi : Netlify Forms repère ce formulaire dans le HTML publié (ne pas le créer en JS).
+               js/contact.js l'envoie en fetch et affiche l'écran « envoyé » ; sans JS, envoi classique
+               et page de confirmation de Netlify. -->
+          <form
+            id="contact-form"
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            aria-labelledby="contact-form-title"
+            class="flex flex-col gap-5"
+          >
+            <input type="hidden" name="form-name" value="contact" />
+            <h2 id="contact-form-title" class="font-display text-2xl font-bold">
+              Envoie-nous un message
+            </h2>
+
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div class="flex flex-col gap-2">
+                <label for="nom" class="text-sm font-semibold">Nom</label>
+                <input
+                  id="nom"
+                  name="nom"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Ton nom"
+                  required
+                  aria-describedby="err-nom"
+                  class="peer h-12 rounded-xl border border-line-input bg-ink px-4 text-cream user-invalid:border-accent-soft"
+                />
+                <p
+                  id="err-nom"
+                  class="hidden text-sm text-accent-soft peer-user-invalid:block"
+                >
+                  Indique ton nom.
+                </p>
+              </div>
+              <div class="flex flex-col gap-2">
+                <label for="email" class="text-sm font-semibold"
+                  >Adresse e-mail</label
+                >
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="toi@exemple.fr"
+                  required
+                  aria-describedby="err-email"
+                  class="peer h-12 rounded-xl border border-line-input bg-ink px-4 text-cream user-invalid:border-accent-soft"
+                />
+                <p
+                  id="err-email"
+                  class="hidden text-sm text-accent-soft peer-user-invalid:block"
+                >
+                  Indique une adresse valide, par exemple toi@exemple.fr.
+                </p>
+              </div>
+            </div>
+
+            <fieldset class="m-0 border-0 p-0">
+              <legend class="mb-2.5 text-sm font-semibold">Sujet</legend>
+              <div class="flex flex-wrap gap-2">
+                <label class="cursor-pointer">
+                  <input
+                    type="radio"
+                    name="sujet"
+                    value="question"
+                    checked
+                    class="peer sr-only"
+                  />
+                  <span
+                    class="flex h-10 items-center rounded-full border border-line-input px-4 text-sm font-semibold peer-checked:border-accent-strong peer-checked:bg-accent-strong peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-soft"
+                  >
+                    Question
+                  </span>
+                </label>
+                <label class="cursor-pointer">
+                  <input
+                    type="radio"
+                    name="sujet"
+                    value="bug"
+                    class="peer sr-only"
+                  />
+                  <span
+                    class="flex h-10 items-center rounded-full border border-line-input px-4 text-sm font-semibold peer-checked:border-accent-strong peer-checked:bg-accent-strong peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-soft"
+                  >
+                    Signaler un bug
+                  </span>
+                </label>
+                <label class="cursor-pointer">
+                  <input
+                    type="radio"
+                    name="sujet"
+                    value="suggestion"
+                    class="peer sr-only"
+                  />
+                  <span
+                    class="flex h-10 items-center rounded-full border border-line-input px-4 text-sm font-semibold peer-checked:border-accent-strong peer-checked:bg-accent-strong peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-soft"
+                  >
+                    Suggestion
+                  </span>
+                </label>
+                <label class="cursor-pointer">
+                  <input
+                    type="radio"
+                    name="sujet"
+                    value="presse"
+                    class="peer sr-only"
+                  />
+                  <span
+                    class="flex h-10 items-center rounded-full border border-line-input px-4 text-sm font-semibold peer-checked:border-accent-strong peer-checked:bg-accent-strong peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-soft"
+                  >
+                    Presse &amp; partenariats
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="flex flex-col gap-2">
+              <label for="message" class="text-sm font-semibold">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="6"
+                placeholder="Dis-nous tout : ta question, le bug rencontré ou ton idée."
+                required
+                aria-describedby="err-message"
+                class="peer resize-y rounded-xl border border-line-input bg-ink px-4 py-3 text-cream user-invalid:border-accent-soft"
+              ></textarea>
+              <p
+                id="err-message"
+                class="hidden text-sm text-accent-soft peer-user-invalid:block"
+              >
+                Écris ton message.
+              </p>
+            </div>
+
+            <!-- grille : la case et le message d'erreur doivent être frères pour peer-user-invalid: -->
+            <div class="grid grid-cols-[auto_1fr] items-start gap-x-3 gap-y-2">
+              <input
+                id="consentement"
+                name="consentement"
+                type="checkbox"
+                value="oui"
+                required
+                aria-describedby="err-consentement"
+                class="peer mt-0.5 size-5 accent-accent-strong"
+              />
+              <label
+                for="consentement"
+                class="text-sm leading-relaxed text-muted"
+              >
+                J'accepte que MovieMate utilise ces informations uniquement pour
+                me répondre.
+              </label>
+              <p
+                id="err-consentement"
+                class="col-start-2 hidden text-sm text-accent-soft peer-user-invalid:block"
+              >
+                Coche la case pour qu'on puisse te répondre.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <button
+                type="submit"
+                class="btn btn-primary w-full font-display text-lg disabled:opacity-60"
+              >
+                Envoyer
+              </button>
+              <!-- rempli par contact.js si l'envoi échoue ; toujours présent pour que role="alert" soit annoncé -->
+              <p
+                id="contact-error"
+                role="alert"
+                class="text-sm font-semibold text-accent-soft"
+              ></p>
+            </div>
+          </form>
+
+          <!-- écran « envoyé » : affiché par contact.js (attribut hidden, pas de classe ajoutée en JS) -->
+          <div id="contact-sent" hidden class="flex flex-col items-start gap-4">
+            <span
+              class="flex size-13 items-center justify-center rounded-2xl bg-accent/14 text-accent-soft"
+            >
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m5 12.5 4.5 4.5L19 7.5" />
+              </svg>
+            </span>
+            <h2
+              id="contact-sent-title"
+              tabindex="-1"
+              class="font-display text-3xl font-extrabold tracking-tight"
+            >
+              Message envoyé !
+            </h2>
+            <p class="leading-relaxed text-muted">
+              Merci <span id="contact-prenom"></span>, on a bien reçu ton
+              message. On te répond sous 48&nbsp;h, du lundi au vendredi.
+            </p>
+            <button
+              id="contact-again"
+              type="button"
+              class="btn btn-outline btn-sm"
+            >
+              Écrire un autre message
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ (MM-10) : <details>/<summary>, zéro JS. Pas d'overflow-hidden sur <details> :
+           il couperait le contour de focus du <summary>.
+           Animation : la réponse vit dans ::details-content (variante details-content:), qui passe
+           de h-0 à h-auto avec un fondu. interpolate-size (sur la liste) permet d'animer jusqu'à auto ;
+           content-visibility en allow-discrete garde la réponse visible pendant la fermeture.
+           Navigateur sans interpolate-size : la hauteur change d'un coup, le fondu reste.
+           motion-safe: : pas d'animation si le système demande moins de mouvement. -->
+      <section class="container-page pb-28" aria-labelledby="faq-title">
+        <div class="flex max-w-3xl flex-col gap-8">
+          <div class="flex flex-col gap-4">
+            <p class="eyebrow">FAQ</p>
+            <h2
+              id="faq-title"
+              class="font-display text-4xl font-extrabold tracking-tight lg:text-5xl"
+            >
+              Questions fréquentes
+            </h2>
+          </div>
+
+          <!-- Réponses génériques : à valider avec l'équipe (voir la maquette) -->
+          <div class="flex flex-col gap-3 [interpolate-size:allow-keywords]">
+            <details
+              class="group rounded-[18px] border border-line bg-surface details-content:h-0 details-content:overflow-y-clip details-content:opacity-0 open:details-content:h-auto open:details-content:opacity-100 motion-safe:details-content:[transition:height_300ms_ease,opacity_300ms_ease,content-visibility_300ms_allow-discrete]"
+              open
+            >
+              <summary
+                class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 rounded-[18px] px-5.5 py-4.5 text-[17px] font-semibold [&::-webkit-details-marker]:hidden"
+              >
+                MovieMate est-il gratuit ?
+                <span
+                  class="flex size-8 shrink-0 items-center justify-center rounded-full bg-line transition duration-300 group-open:rotate-45 group-open:bg-accent group-open:text-white"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </span>
+              </summary>
+              <p class="px-5.5 pb-5.5 leading-relaxed text-muted">
+                Oui. Créer un compte, faire des playlists, les partager et
+                lancer des matchs ne coûte rien.
+              </p>
+            </details>
+
+            <details
+              class="group rounded-[18px] border border-line bg-surface details-content:h-0 details-content:overflow-y-clip details-content:opacity-0 open:details-content:h-auto open:details-content:opacity-100 motion-safe:details-content:[transition:height_300ms_ease,opacity_300ms_ease,content-visibility_300ms_allow-discrete]"
+            >
+              <summary
+                class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 rounded-[18px] px-5.5 py-4.5 text-[17px] font-semibold [&::-webkit-details-marker]:hidden"
+              >
+                Sur quels téléphones fonctionne l'app ?
+                <span
+                  class="flex size-8 shrink-0 items-center justify-center rounded-full bg-line transition duration-300 group-open:rotate-45 group-open:bg-accent group-open:text-white"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </span>
+              </summary>
+              <p class="px-5.5 pb-5.5 leading-relaxed text-muted">
+                Sur iPhone et sur Android. Ton compte et tes playlists sont
+                enregistrés en ligne : tu les retrouves en te connectant depuis
+                n'importe quel téléphone.
+              </p>
+            </details>
+
+            <details
+              class="group rounded-[18px] border border-line bg-surface details-content:h-0 details-content:overflow-y-clip details-content:opacity-0 open:details-content:h-auto open:details-content:opacity-100 motion-safe:details-content:[transition:height_300ms_ease,opacity_300ms_ease,content-visibility_300ms_allow-discrete]"
+            >
+              <summary
+                class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 rounded-[18px] px-5.5 py-4.5 text-[17px] font-semibold [&::-webkit-details-marker]:hidden"
+              >
+                Mes amis doivent-ils avoir l'app pour partager une playlist ?
+                <span
+                  class="flex size-8 shrink-0 items-center justify-center rounded-full bg-line transition duration-300 group-open:rotate-45 group-open:bg-accent group-open:text-white"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </span>
+              </summary>
+              <p class="px-5.5 pb-5.5 leading-relaxed text-muted">
+                Oui : pour ajouter des films et swiper avec toi, chacun a besoin
+                de l'app et d'un compte gratuit. Depuis ta playlist, envoie le
+                lien d'invitation ou donne le code, et tes amis la rejoignent en
+                un geste.
+              </p>
+            </details>
+
+            <details
+              class="group rounded-[18px] border border-line bg-surface details-content:h-0 details-content:overflow-y-clip details-content:opacity-0 open:details-content:h-auto open:details-content:opacity-100 motion-safe:details-content:[transition:height_300ms_ease,opacity_300ms_ease,content-visibility_300ms_allow-discrete]"
+            >
+              <summary
+                class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 rounded-[18px] px-5.5 py-4.5 text-[17px] font-semibold [&::-webkit-details-marker]:hidden"
+              >
+                Comment supprimer mon compte et mes données ?
+                <span
+                  class="flex size-8 shrink-0 items-center justify-center rounded-full bg-line transition duration-300 group-open:rotate-45 group-open:bg-accent group-open:text-white"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </span>
+              </summary>
+              <p class="px-5.5 pb-5.5 leading-relaxed text-muted">
+                Écris-nous avec le formulaire ci-dessus, depuis l'adresse e-mail
+                de ton compte, et demande la suppression. On efface ton compte
+                et tes données, puis on te le confirme par e-mail, dans un délai
+                d'un mois au plus.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <script src="/js/contact.js" defer></script>
     </main>
 
     <!-- FOOTER : Eva — identique dans les 3 pages, sauf le lien de la page courante (retiré). -->
