@@ -235,6 +235,61 @@
           ></span>
         </div>
       </div>
+
+      <!-- comment ça marche : une colonne sur mobile, deux sur tablette, trois sur grand écran -->
+      <section class="container-page flex flex-col gap-14 py-24 lg:py-30">
+        <div class="flex max-w-2xl flex-col gap-4">
+          <p class="eyebrow">Comment ça marche</p>
+          <h2
+            class="font-display text-4xl font-extrabold tracking-tight lg:text-5xl"
+          >
+            Trois étapes entre toi et ta prochaine soirée ciné.
+          </h2>
+        </div>
+        <ol class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <li
+            class="flex flex-col gap-4.5 rounded-3xl border border-line bg-surface p-8"
+          >
+            <span
+              class="flex size-13 items-center justify-center rounded-2xl bg-accent font-display text-2xl font-extrabold text-white"
+              >1</span
+            >
+            <h3 class="font-display text-2xl font-bold">Repère tes films</h3>
+            <p class="leading-relaxed text-muted">
+              Cherche un film, un réalisateur ou un acteur et ajoute-le en un
+              geste à la playlist de ton choix.
+            </p>
+          </li>
+          <li
+            class="flex flex-col gap-4.5 rounded-3xl border border-line bg-surface p-8"
+          >
+            <span
+              class="flex size-13 items-center justify-center rounded-2xl bg-line font-display text-2xl font-extrabold text-cream"
+              >2</span
+            >
+            <h3 class="font-display text-2xl font-bold">
+              Partage tes playlists
+            </h3>
+            <p class="leading-relaxed text-muted">
+              Une playlist pour les soirées en couple, une pour la coloc, une
+              rien qu'à toi. Invite qui tu veux.
+            </p>
+          </li>
+          <li
+            class="flex flex-col gap-4.5 rounded-3xl border border-line bg-surface p-8"
+          >
+            <span
+              class="flex size-13 items-center justify-center rounded-2xl bg-line font-display text-2xl font-extrabold text-cream"
+              >3</span
+            >
+            <h3 class="font-display text-2xl font-bold">Swipez, matchez</h3>
+            <p class="leading-relaxed text-muted">
+              Chacun like ou passe les films proposés. Dès que tout le monde dit
+              oui, c'est un match.
+            </p>
+          </li>
+        </ol>
+      </section>
     </main>
 
     <!-- FOOTER : Eva — identique dans les 3 pages, sauf le lien de la page courante (retiré). -->
