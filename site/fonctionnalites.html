@@ -73,7 +73,406 @@
     <!-- /HEADER -->
 
     <main id="contenu">
-      <!-- CONTENU : Eva — tout ce qui est dans <main> appartient au propriétaire de la page. -->
+      <section
+        class="container-page flex flex-col items-center gap-5 pt-16 pb-12 text-center md:pt-26 md:pb-18"
+      >
+        <span class="eyebrow">Fonctionnalités</span>
+        <h1
+          class="max-w-4xl font-display text-4xl leading-none font-extrabold tracking-tight md:text-6xl lg:text-7xl"
+        >
+          Tout ce qu'il faut pour vos soirées ciné.
+        </h1>
+        <p class="max-w-xl text-lg leading-relaxed text-muted">
+          De l'idée de film notée dans un coin jusqu'au choix final du soir,
+          MovieMate garde tout au même endroit.
+        </p>
+      </section>
+
+      <!-- GRILLE DES 6 CARTES -->
+      <section class="container-page pb-28">
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <article
+            class="flex animate-rise flex-col gap-4 rounded-3xl border border-line bg-surface p-8 motion-reduce:animate-none"
+            style="animation-delay: 0ms"
+          >
+            <span
+              class="flex size-13 items-center justify-center rounded-2xl bg-accent/14 text-accent-soft"
+            >
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.5-3.5" />
+              </svg>
+            </span>
+            <h2 class="font-display text-[22px] font-bold">
+              Recherche instantanée
+            </h2>
+            <p class="leading-relaxed text-muted">
+              Retrouve n'importe quel film par titre, réalisateur ou acteur, et
+              vois s'il est déjà dans une de tes playlists.
+            </p>
+          </article>
+
+          <article
+            class="flex animate-rise flex-col gap-4 rounded-3xl border border-line bg-surface p-8 motion-reduce:animate-none"
+            style="animation-delay: 80ms"
+          >
+            <span
+              class="flex size-13 items-center justify-center rounded-2xl bg-accent/14 text-accent-soft"
+            >
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 6h11M4 12h11M4 18h7M19 10v8M17 18h4" />
+              </svg>
+            </span>
+            <h2 class="font-display text-[22px] font-bold">
+              Playlists partagées
+            </h2>
+            <p class="leading-relaxed text-muted">
+              Crée des listes avec ton couple, ta coloc ou tes amis. Chacun
+              ajoute ses envies, tout le monde voit tout.
+            </p>
+          </article>
+
+          <article
+            class="flex animate-rise flex-col gap-4 rounded-3xl border border-line bg-surface p-8 motion-reduce:animate-none"
+            style="animation-delay: 160ms"
+          >
+            <span
+              class="flex size-13 items-center justify-center rounded-2xl bg-accent/14 text-accent-soft"
+            >
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 8a4 4 0 1 0 0-.01M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"
+                />
+              </svg>
+            </span>
+            <h2 class="font-display text-[22px] font-bold">Playlists perso</h2>
+            <p class="leading-relaxed text-muted">
+              Garde aussi des listes rien qu'à toi : les classiques à rattraper,
+              les docus, les films d'horreur d'octobre.
+            </p>
+          </article>
+
+          <article
+            class="flex animate-rise flex-col gap-4 rounded-3xl border border-line bg-surface p-8 motion-reduce:animate-none"
+            style="animation-delay: 240ms"
+          >
+            <span
+              class="flex size-13 items-center justify-center rounded-2xl bg-accent/14 text-accent-soft"
+            >
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 20.5s-8-4.9-8-11A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8 2.9c0 6.1-8 11-8 11z"
+                />
+              </svg>
+            </span>
+            <h2 class="font-display text-[22px] font-bold">
+              Match sur une playlist
+            </h2>
+            <p class="leading-relaxed text-muted">
+              Lancez un swipe sur une playlist commune. Le premier film liké par
+              tout le monde, c'est celui du soir.
+            </p>
+          </article>
+
+          <article
+            class="flex animate-rise flex-col gap-4 rounded-3xl border border-line bg-surface p-8 motion-reduce:animate-none"
+            style="animation-delay: 320ms"
+          >
+            <span
+              class="flex size-13 items-center justify-center rounded-2xl bg-accent/14 text-accent-soft"
+            >
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 6h16M7 12h10M10 18h4" />
+              </svg>
+            </span>
+            <h2 class="font-display text-[22px] font-bold">
+              Match par filtres
+            </h2>
+            <p class="leading-relaxed text-muted">
+              Genres, durée, plateformes : MovieMate propose des films qui
+              collent à votre soirée.
+            </p>
+          </article>
+
+          <article
+            class="flex animate-rise flex-col gap-4 rounded-3xl border border-line bg-surface p-8 motion-reduce:animate-none"
+            style="animation-delay: 400ms"
+          >
+            <span
+              class="flex size-13 items-center justify-center rounded-2xl bg-accent/14 text-accent-soft"
+            >
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 5h18v12H3zM8 21h8M12 17v4" />
+              </svg>
+            </span>
+            <h2 class="font-display text-[22px] font-bold">Où le regarder</h2>
+            <p class="leading-relaxed text-muted">
+              Chaque fiche film indique sur quelle plateforme le voir, pour
+              passer du match au canapé sans chercher.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="container-page flex flex-col gap-16 pb-28 lg:flex-row lg:items-center"
+      >
+        <div class="flex flex-col gap-4 lg:flex-[1_1_420px]">
+          <span class="eyebrow">Playlists partagées</span>
+          <h2
+            class="font-display text-3xl leading-tight font-extrabold tracking-tight md:text-4xl lg:text-[44px]"
+          >
+            Une liste par cercle, et tout le monde peut y ajouter ses idées.
+          </h2>
+          <p class="text-lg leading-relaxed text-muted">
+            Chaque film garde la trace de qui l'a ajouté. Coche-le comme « vu »
+            après la séance et il passe dans l'historique de la playlist.
+          </p>
+        </div>
+
+        <div
+          aria-hidden="true"
+          class="flex flex-col gap-3.5 rounded-3xl border border-line-strong bg-surface-2 p-7 lg:flex-[1_1_520px]"
+        >
+          <div class="flex items-center justify-between">
+            <span class="font-display text-2xl font-extrabold"
+              >Soirées ciné à deux</span
+            >
+            <div class="flex">
+              <span class="avatar border-2 border-surface-2 bg-pink">E</span>
+              <span class="avatar -ml-2 border-2 border-surface-2 bg-blue"
+                >T</span
+              >
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3.5 rounded-2xl bg-surface-3 p-2.5">
+            <span class="h-16 w-11 shrink-0 rounded-lg bg-poster-blue"></span>
+            <span class="flex grow flex-col gap-0.5">
+              <span class="font-semibold">Past Lives</span>
+              <span class="text-sm text-subtle">Ajouté par Thomas</span>
+            </span>
+            <span
+              class="flex size-8 shrink-0 items-center justify-center rounded-full border border-line-input text-faint"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12l5 5 9-10" />
+              </svg>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3.5 rounded-2xl bg-surface-3 p-2.5">
+            <span class="h-16 w-11 shrink-0 rounded-lg bg-poster-brown"></span>
+            <span class="flex grow flex-col gap-0.5">
+              <span class="font-semibold">Anatomie d'une chute</span>
+              <span class="text-sm text-subtle">Ajouté par Eva</span>
+            </span>
+            <span
+              class="flex size-8 shrink-0 items-center justify-center rounded-full border border-line-input text-faint"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12l5 5 9-10" />
+              </svg>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3.5 rounded-2xl bg-surface-3 p-2.5">
+            <span class="h-16 w-11 shrink-0 rounded-lg bg-poster-gold"></span>
+            <span class="flex grow flex-col gap-0.5">
+              <span class="font-semibold">Dune : Deuxième partie</span>
+              <span class="text-sm text-subtle">Ajouté par Thomas</span>
+            </span>
+            <span
+              class="flex size-8 shrink-0 items-center justify-center rounded-full bg-mint text-ink"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12l5 5 9-10" />
+              </svg>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="container-page flex flex-col-reverse gap-16 pb-30 lg:flex-row lg:items-center"
+      >
+        <div
+          aria-hidden="true"
+          class="flex flex-col gap-5 rounded-3xl border border-line-strong bg-surface-2 p-7 lg:flex-[1_1_520px]"
+        >
+          <span class="font-display text-2xl font-extrabold"
+            >Nouveau match</span
+          >
+
+          <div class="flex flex-col gap-2.5">
+            <span class="text-sm font-semibold text-subtle">Genres</span>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="flex h-9 items-center rounded-full bg-accent-strong px-3.5 text-sm font-semibold text-white"
+                >SF</span
+              >
+              <span
+                class="flex h-9 items-center rounded-full bg-accent-strong px-3.5 text-sm font-semibold text-white"
+                >Drame</span
+              >
+              <span
+                class="flex h-9 items-center rounded-full border border-line-input px-3.5 text-sm font-semibold"
+                >Comédie</span
+              >
+              <span
+                class="flex h-9 items-center rounded-full border border-line-input px-3.5 text-sm font-semibold"
+                >Thriller</span
+              >
+              <span
+                class="flex h-9 items-center rounded-full border border-line-input px-3.5 text-sm font-semibold"
+                >Horreur</span
+              >
+              <span
+                class="flex h-9 items-center rounded-full border border-line-input px-3.5 text-sm font-semibold"
+                >Animation</span
+              >
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <span class="text-sm font-semibold text-subtle">Durée maximum</span>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="flex h-9 items-center rounded-full border border-line-input px-3.5 text-sm font-semibold"
+                >1h30</span
+              >
+              <span
+                class="flex h-9 items-center rounded-full border border-line-input px-3.5 text-sm font-semibold"
+                >2h</span
+              >
+              <span
+                class="flex h-9 items-center rounded-full bg-accent-strong px-3.5 text-sm font-semibold text-white"
+                >2h30</span
+              >
+            </div>
+          </div>
+
+          <span
+            class="flex h-13 items-center justify-center rounded-2xl bg-accent-strong font-bold text-white"
+            >C'est parti</span
+          >
+        </div>
+
+        <div class="flex flex-col gap-4 lg:flex-[1_1_420px]">
+          <span class="eyebrow">Match par filtres</span>
+          <h2
+            class="font-display text-3xl leading-tight font-extrabold tracking-tight md:text-4xl lg:text-[44px]"
+          >
+            Pas de playlist en commun ? Laissez les filtres proposer.
+          </h2>
+          <p class="text-lg leading-relaxed text-muted">
+            Choisissez des genres, une durée maximum et vos plateformes :
+            MovieMate vous fait swiper sur des films qui correspondent à la
+            soirée.
+          </p>
+        </div>
+      </section>
+
+      <section class="container-page pb-28">
+        <div
+          class="flex flex-col items-start gap-7 rounded-4xl bg-accent p-8 text-white md:flex-row md:items-center md:justify-between md:p-14"
+        >
+          <h2
+            class="font-display text-3xl leading-tight font-extrabold tracking-tight md:text-4xl lg:text-5xl"
+          >
+            Prêt pour ton premier match ?
+          </h2>
+          <a href="/#telecharger" class="btn btn-dark shrink-0"
+            >Télécharger MovieMate</a
+          >
+        </div>
+      </section>
     </main>
 
     <!-- FOOTER : Eva — identique dans les 3 pages. -->

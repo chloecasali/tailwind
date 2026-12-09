@@ -24,11 +24,16 @@
   --color-subtle: #a39fae;
   --color-faint: #6e6a7a;
   --color-placeholder: #8c8898;
-  --color-accent: #ff0054; /* à trancher : #E0004A passe l'AA avec du blanc */
+  --color-accent: #ff0054; /* texte sur fond sombre (4,9:1) et grands titres sur accent */
+  --color-accent-strong: #e0004a; /* fond sous du petit texte blanc : 4,9:1 (#ff0054 ne fait que 3,9:1) */
   --color-accent-soft: #ff5c8d;
   --color-pink: #ff8fb1;
   --color-blue: #9db7ff;
   --color-mint: #8fd3a8;
+  /* Affiches des maquettes de playlist (relevées sur la maquette) */
+  --color-poster-blue: #324b79;
+  --color-poster-brown: #794b32;
+  --color-poster-gold: #5c4b2e;
 
   /* Animations : classes animate-swipe, animate-stamp, etc. */
   --animate-swipe: swipe 4.5s ease-in-out infinite;
@@ -200,7 +205,7 @@
     @apply rounded-xl px-5 py-3 text-[15px];
   }
   .btn-primary {
-    @apply bg-accent text-white hover:text-white;
+    @apply bg-accent-strong text-white hover:text-white;
   }
   .btn-outline {
     @apply border border-line-input text-cream hover:text-cream;
