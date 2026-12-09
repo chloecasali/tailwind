@@ -72,6 +72,309 @@
 
     <main id="contenu">
       <!-- CONTENU : Kerim — tout ce qui est dans <main> appartient au propriétaire de la page. -->
+
+      <!-- overflow-x-clip : coupe la carte qui sort à translateX(140 %) sans rendre la page défilable.
+           Celui du body ne suffit pas : le navigateur le reporte sur la fenêtre et le traite comme hidden. -->
+      <div class="overflow-x-clip">
+        <!-- hero : texte à gauche, illustration à droite à partir de lg -->
+        <section
+          class="container-page grid gap-20 py-16 lg:grid-cols-5 lg:items-center lg:gap-16 lg:py-24"
+        >
+          <div class="lg:col-span-3">
+            <p
+              class="inline-flex items-center gap-2 rounded-full border border-line-input px-4 py-2 text-sm font-semibold text-muted"
+            >
+              <span class="size-2 rounded-full bg-accent"></span>
+              Fini les débats interminables du vendredi soir
+            </p>
+            <h1
+              class="mt-6 font-display text-5xl font-extrabold tracking-tight lg:text-6xl xl:text-7xl"
+            >
+              Le film parfait, choisi
+              <span class="text-accent">à plusieurs</span>.
+            </h1>
+            <p class="mt-6 max-w-lg text-lg text-muted">
+              Rassemble les films que tu veux voir dans des playlists,
+              partage-les avec tes proches, puis swipez ensemble jusqu'au match.
+            </p>
+            <!-- id visé par le bouton « télécharger l'app » du header -->
+            <div id="telecharger" class="mt-8 flex flex-wrap gap-3">
+              <a href="#" class="btn btn-primary">Télécharger sur iPhone</a>
+              <a href="#" class="btn btn-outline">Sur Android</a>
+            </div>
+            <p class="mt-6 text-sm text-subtle">Gratuit · [DISPONIBILITÉ]</p>
+          </div>
+
+          <!-- illustration décorative, ignorée par les lecteurs d'écran -->
+          <div aria-hidden="true" class="flex justify-center lg:col-span-2">
+            <div class="relative h-96 w-64 sm:h-112 sm:w-80">
+              <!-- cartes du fond, penchées de chaque côté (couleurs de la maquette) -->
+              <div
+                class="absolute inset-0 -translate-x-7 -rotate-8 rounded-3xl bg-[#1F5C5C]"
+              ></div>
+              <div
+                class="absolute inset-0 translate-x-5.5 rotate-5 rounded-3xl bg-[#7A4A2E]"
+              ></div>
+
+              <!-- carte du dessus : part à droite puis revient, en boucle -->
+              <div
+                class="absolute inset-0 flex animate-swipe flex-col overflow-hidden rounded-3xl bg-[#2E4A7A] shadow-2xl motion-reduce:animate-none"
+              >
+                <div class="relative flex flex-1 flex-col justify-between p-6">
+                  <div class="flex gap-1.5">
+                    <span
+                      class="rounded-full bg-black/35 px-3 py-1 text-xs font-semibold"
+                      >Romance</span
+                    >
+                    <span
+                      class="rounded-full bg-black/35 px-3 py-1 text-xs font-semibold"
+                      >Drame</span
+                    >
+                  </div>
+                  <!-- pas de -rotate ici, l'animation penche déjà le tampon.
+                     Mouvement réduit : masqué, sinon il resterait affiché tout droit sur la carte. -->
+                  <span
+                    class="absolute top-18 right-6 animate-stamp rounded-lg border-3 border-accent bg-ink/60 px-3.5 py-1.5 font-display text-3xl font-extrabold text-accent motion-reduce:animate-none motion-reduce:opacity-0"
+                    >J'ADORE</span
+                  >
+                  <span
+                    class="font-display text-5xl leading-none font-extrabold tracking-tight text-white/95"
+                    >PAST LIVES</span
+                  >
+                </div>
+                <div class="flex flex-col gap-1 bg-ink/80 px-6 pt-4 pb-5">
+                  <span class="font-display text-xl font-bold">Past Lives</span>
+                  <span class="text-sm text-muted"
+                    >2023 · 1h46 · Celine Song</span
+                  >
+                </div>
+              </div>
+
+              <!-- bulle qui dépasse à gauche de la pile, sans cacher de texte de la carte :
+                   à partir de sm, dans le vide de l'affiche entre le tampon et le grand titre ;
+                   en dessous, la carte est trop petite (titre sur deux lignes) : au-dessus, sur le coin. -->
+              <div
+                class="absolute -top-12 -left-6 flex animate-float items-center gap-2.5 rounded-2xl bg-cream py-3 pr-4 pl-3 text-ink shadow-2xl motion-reduce:animate-none sm:top-48 sm:-left-9"
+              >
+                <span class="avatar bg-blue">T</span>
+                <span class="text-sm font-semibold">Thomas a liké aussi</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- bandeau de titres décoratif, sur toute la largeur -->
+      <div
+        aria-hidden="true"
+        class="overflow-hidden border-y border-line py-5.5"
+      >
+        <div class="flex w-max animate-marquee motion-reduce:animate-none">
+          <!-- l'espace est dans le pr-12 de chaque titre, pas dans un gap, pour que -50 % tombe pile sur la 2e liste -->
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Past Lives<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Dune<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Aftersun<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Perfect Days<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Anatomie d'une chute<span
+              class="size-2.5 rounded-full bg-accent"
+            ></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Le Règne animal<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Premier Contact<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Prisoners<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <!-- même liste une seconde fois : quand elle arrive au début, l'animation repart sans saut -->
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Past Lives<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Dune<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Aftersun<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Perfect Days<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Anatomie d'une chute<span
+              class="size-2.5 rounded-full bg-accent"
+            ></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Le Règne animal<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Premier Contact<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+          <span
+            class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
+            >Prisoners<span class="size-2.5 rounded-full bg-accent"></span
+          ></span>
+        </div>
+      </div>
+
+      <!-- comment ça marche : grille auto-fit de 280 px, une colonne à 375 px, trois sur grand écran -->
+      <section class="container-page flex flex-col gap-14 py-24 lg:py-30">
+        <div class="flex max-w-2xl flex-col gap-4">
+          <p class="eyebrow">Comment ça marche</p>
+          <h2
+            class="font-display text-4xl font-extrabold tracking-tight lg:text-5xl"
+          >
+            Trois étapes entre toi et ta prochaine soirée ciné.
+          </h2>
+        </div>
+        <ol
+          class="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-5"
+        >
+          <li
+            class="flex flex-col gap-4.5 rounded-3xl border border-line bg-surface p-8"
+          >
+            <span
+              class="flex size-13 items-center justify-center rounded-2xl bg-accent font-display text-2xl font-extrabold text-white"
+              >1</span
+            >
+            <h3 class="font-display text-2xl font-bold">Repère tes films</h3>
+            <p class="leading-relaxed text-muted">
+              Cherche un film, un réalisateur ou un acteur et ajoute-le en un
+              geste à la playlist de ton choix.
+            </p>
+          </li>
+          <li
+            class="flex flex-col gap-4.5 rounded-3xl border border-line bg-surface p-8"
+          >
+            <span
+              class="flex size-13 items-center justify-center rounded-2xl bg-line font-display text-2xl font-extrabold text-cream"
+              >2</span
+            >
+            <h3 class="font-display text-2xl font-bold">
+              Partage tes playlists
+            </h3>
+            <p class="leading-relaxed text-muted">
+              Une playlist pour les soirées en couple, une pour la coloc, une
+              rien qu'à toi. Invite qui tu veux.
+            </p>
+          </li>
+          <li
+            class="flex flex-col gap-4.5 rounded-3xl border border-line bg-surface p-8"
+          >
+            <span
+              class="flex size-13 items-center justify-center rounded-2xl bg-line font-display text-2xl font-extrabold text-cream"
+              >3</span
+            >
+            <h3 class="font-display text-2xl font-bold">Swipez, matchez</h3>
+            <p class="leading-relaxed text-muted">
+              Chacun like ou passe les films proposés. Dès que tout le monde dit
+              oui, c'est un match.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- mode match : deux colonnes en flex-wrap, le visuel passe au-dessus du texte sous ~900 px.
+           Pas d'overflow-hidden sur les parents : le halo de pulse-ring est une box-shadow. -->
+      <section class="container-page pb-24 lg:pb-30">
+        <div
+          class="flex flex-wrap items-center gap-8 rounded-4xl bg-surface-2 p-6 md:p-10"
+        >
+          <!-- visuel décoratif, ignoré par les lecteurs d'écran -->
+          <div
+            aria-hidden="true"
+            class="flex flex-[1_1_340px] flex-col items-center gap-6 py-6 text-center"
+          >
+            <div class="flex items-center">
+              <span class="avatar avatar-lg bg-pink">E</span>
+              <span
+                class="relative z-10 -mx-3.5 flex size-16 animate-pulse-ring items-center justify-center rounded-full bg-accent motion-reduce:animate-none"
+              >
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff">
+                  <path
+                    d="M12 20.5s-8-4.9-8-11A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8 2.9c0 6.1-8 11-8 11z"
+                  />
+                </svg>
+              </span>
+              <span class="avatar avatar-lg bg-blue">T</span>
+            </div>
+            <div class="flex flex-col gap-2">
+              <span class="font-display text-4xl font-extrabold tracking-tight"
+                >C'est un match !</span
+              >
+              <span class="text-muted"
+                >Vous avez tous les deux liké
+                <span class="whitespace-nowrap">Past Lives</span>.</span
+              >
+            </div>
+          </div>
+
+          <div class="flex flex-[1_1_420px] flex-col items-start gap-4">
+            <p class="eyebrow">Mode Match</p>
+            <h2
+              class="font-display text-3xl leading-tight font-extrabold tracking-tight md:text-4xl lg:text-[44px]"
+            >
+              Chacun swipe de son côté, le film du soir tombe tout seul.
+            </h2>
+            <p class="text-lg leading-relaxed text-muted">
+              Lancez un swipe sur une playlist commune ou laissez les filtres
+              proposer. Dès que tout le monde a liké le même film, c'est un
+              match : plus besoin de débattre.
+            </p>
+            <a
+              href="/fonctionnalites.html"
+              class="mt-2 font-bold text-accent-soft underline-offset-4 hover:text-accent-soft hover:underline"
+            >
+              Voir toutes les fonctionnalités <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- bandeau final : section pleine largeur, conteneur à l'intérieur.
+           bg-accent-strong et pas bg-accent : le texte blanc de .btn-light-outline (16 px) n'atteint l'AA
+           que sur accent-strong (4,9:1 contre 3,9:1). -->
+      <section class="bg-accent-strong text-white">
+        <div
+          class="container-page flex flex-wrap items-center justify-between gap-8 py-24"
+        >
+          <h2
+            class="font-display text-[clamp(36px,4.4vw,60px)] leading-none font-extrabold tracking-tight"
+          >
+            Ce soir, on regarde quoi ?
+          </h2>
+          <div class="flex flex-wrap gap-3">
+            <a href="#" class="btn btn-dark">Télécharger sur iPhone</a>
+            <a href="#" class="btn btn-light-outline">Sur Android</a>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- FOOTER : Eva — identique dans les 3 pages, sauf le lien de la page courante (retiré). -->
