@@ -32,7 +32,9 @@ Si le port 3000 est déjà pris, `serve` en choisit un autre et l'affiche dans l
 
 Après une modification d'un fichier HTML ou de `src/input.css`, recharger la page (pas de rechargement automatique).
 
-> **Ne pas ouvrir les fichiers HTML directement** (double-clic, `file://`) : les pages chargent le CSS et les images avec des chemins absolus (`/css/style.css`), qui ne fonctionnent qu'à travers un serveur.
+> **Ne pas ouvrir les fichiers HTML directement** (double-clic, `file://`) : passer par `npm run serve`, comme le site en ligne. Ouverts en `file://`, les liens vers l'accueil (`./`) affichent le contenu du dossier au lieu de la page.
+
+> **Liens et chemins toujours relatifs** (`css/style.css`, `contact.html`, `./` pour l'accueil), jamais avec un `/` au début : sur GitHub Pages le site est servi dans un sous-dossier (`/tailwind/`), où `/css/style.css` pointerait hors du site.
 
 ## Pages
 

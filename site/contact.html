@@ -15,8 +15,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap"
     />
-    <link rel="stylesheet" href="/css/style.css" />
-    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <!-- HEADER : Eva — identique dans les 3 pages, sauf aria-current. Ne pas modifier : message à A. -->
@@ -32,7 +32,7 @@
         class="container-page flex flex-wrap items-center justify-between gap-4 py-5"
       >
         <a
-          href="/"
+          href="./"
           class="flex items-center gap-2.5 text-cream hover:text-cream"
         >
           <span
@@ -59,12 +59,12 @@
           >
         </a>
         <div class="flex flex-wrap items-center gap-2">
-          <a href="/" class="nav-link">Accueil</a>
-          <a href="/fonctionnalites.html" class="nav-link">Fonctionnalités</a>
-          <a href="/contact.html" class="nav-link" aria-current="page"
+          <a href="./" class="nav-link">Accueil</a>
+          <a href="fonctionnalites.html" class="nav-link">Fonctionnalités</a>
+          <a href="contact.html" class="nav-link" aria-current="page"
             >Contact</a
           >
-          <a href="/#telecharger" class="btn btn-primary btn-sm ml-2"
+          <a href="./#telecharger" class="btn btn-primary btn-sm ml-2"
             >Télécharger l'app</a
           >
         </div>
@@ -155,12 +155,12 @@
         </div>
 
         <div class="rounded-3xl border border-line bg-surface p-6 md:p-8">
-          <!-- Validation : celle du navigateur (required, type="email"), avec ou sans JS.
-               Les messages sous les champs s'affichent en CSS avec :user-invalid (variante user-invalid:),
-               donc seulement après que la personne a touché au champ ou tenté d'envoyer.
-               Envoi : Netlify Forms repère ce formulaire dans le HTML publié (ne pas le créer en JS).
-               js/contact.js l'envoie en fetch et affiche l'écran « envoyé » ; sans JS, envoi classique
-               et page de confirmation de Netlify. -->
+          <!-- Validation : celle du navigateur (required, type="email" + pattern qui exige un point
+               après le @). Les messages sous les champs s'affichent en CSS avec :user-invalid
+               (variante user-invalid:), donc seulement après que la personne a touché au champ ou tenté d'envoyer.
+               Envoi SIMULÉ : js/contact.js n'envoie rien, il affiche l'écran « envoyé » dès que le formulaire
+               est valide (pas de serveur sur GitHub Pages). method/data-netlify/form-name restent pour
+               le jour où le site passe sur Netlify Forms. -->
           <form
             id="contact-form"
             name="contact"
@@ -204,6 +204,7 @@
                   type="email"
                   autocomplete="email"
                   placeholder="toi@exemple.fr"
+                  pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
                   required
                   aria-describedby="err-email"
                   class="peer h-12 rounded-xl border border-line-input bg-ink px-4 text-cream user-invalid:border-accent-soft"
@@ -321,20 +322,12 @@
               </p>
             </div>
 
-            <div class="flex flex-col gap-3">
-              <button
-                type="submit"
-                class="btn btn-primary w-full font-display text-lg disabled:opacity-60"
-              >
-                Envoyer
-              </button>
-              <!-- rempli par contact.js si l'envoi échoue ; toujours présent pour que role="alert" soit annoncé -->
-              <p
-                id="contact-error"
-                role="alert"
-                class="text-sm font-semibold text-accent-soft"
-              ></p>
-            </div>
+            <button
+              type="submit"
+              class="btn btn-primary w-full font-display text-lg"
+            >
+              Envoyer
+            </button>
           </form>
 
           <!-- écran « envoyé » : affiché par contact.js (attribut hidden, pas de classe ajoutée en JS) -->
@@ -528,7 +521,7 @@
         </div>
       </section>
 
-      <script src="/js/contact.js" defer></script>
+      <script src="js/contact.js" defer></script>
     </main>
 
     <!-- FOOTER : Eva — identique dans les 3 pages, sauf le lien de la page courante (retiré). -->
@@ -540,10 +533,8 @@
           >MovieMate</span
         >
         <nav aria-label="Pied de page" class="flex flex-wrap gap-6">
-          <a href="/" class="footer-link">Accueil</a>
-          <a href="/fonctionnalites.html" class="footer-link"
-            >Fonctionnalités</a
-          >
+          <a href="./" class="footer-link">Accueil</a>
+          <a href="fonctionnalites.html" class="footer-link">Fonctionnalités</a>
           <a href="#" class="footer-link">Mentions légales</a>
           <a href="#" class="footer-link">Confidentialité</a>
         </nav>
