@@ -11,22 +11,31 @@
   --font-display: "Bricolage Grotesque", sans-serif;
   --font-sans: "DM Sans", system-ui, sans-serif;
 
-  /* Couleurs (valeurs de la maquette) */
-  --color-ink: #0f0e13; /* fond */
-  --color-surface: #1b1922; /* cartes */
-  --color-surface-2: #1e1a26; /* blocs mis en avant */
-  --color-surface-3: #15141a; /* lignes de liste */
-  --color-line: #26232f;
-  --color-line-strong: #2f2c38;
-  --color-line-input: #3a3645;
-  --color-cream: #f4f0e8; /* texte */
-  --color-muted: #c9c5d2;
-  --color-subtle: #a39fae;
-  --color-faint: #6e6a7a;
-  --color-placeholder: #8c8898;
-  --color-accent: #ff0054; /* texte sur fond sombre (4,9:1) et grands titres sur accent */
+  /* Couleurs. light-dark(valeur en mode clair, valeur en mode sombre) : le navigateur choisit
+     selon le color-scheme de l'élément (réglé plus bas, dans @layer base).
+     Mode sombre = valeurs de la maquette. Mode clair : pas de maquette, valeurs choisies pour
+     garder les contrastes AA. ink reste « le fond » et cream « le texte », même clairs ou foncés.
+     Une zone qui doit rester sombre dans les deux modes : classes scheme-dark text-cream. */
+  --color-ink: light-dark(#faf8f5, #0f0e13); /* fond */
+  --color-surface: light-dark(#ffffff, #1b1922); /* cartes */
+  --color-surface-2: light-dark(#f2eee8, #1e1a26); /* blocs mis en avant */
+  --color-surface-3: light-dark(#fdfcfa, #15141a); /* lignes de liste */
+  --color-line: light-dark(#e8e3dc, #26232f);
+  --color-line-strong: light-dark(#dcd6ce, #2f2c38);
+  --color-line-input: light-dark(#b9b2a8, #3a3645);
+  --color-cream: light-dark(#17151c, #f4f0e8); /* texte */
+  --color-muted: light-dark(#4b4757, #c9c5d2);
+  --color-subtle: light-dark(#605b6a, #a39fae);
+  --color-faint: light-dark(#8a8595, #6e6a7a);
+  --color-placeholder: light-dark(#716c7b, #8c8898);
+  /* texte sur le fond (4,6:1 en clair, 4,9:1 en sombre) et grands titres sur accent.
+     En clair, #ff0054 ne fait que 3,7:1 sur le fond : on prend la valeur d'accent-strong. */
+  --color-accent: light-dark(#e0004a, #ff0054);
   --color-accent-strong: #e0004a; /* fond sous du petit texte blanc : 4,9:1 (#ff0054 ne fait que 3,9:1) */
-  --color-accent-soft: #ff5c8d;
+  --color-accent-deep: #c2003f; /* survol de .btn-primary : plus foncé, le texte blanc reste lisible (6,2:1) */
+  /* accent lisible en petit texte et contour de focus : rose clair sur fond sombre, rose foncé sur fond clair */
+  --color-accent-soft: light-dark(#c2003f, #ff5c8d);
+  --color-night: #0f0e13; /* toujours sombre, même en mode clair : texte des avatars, .btn-dark */
   --color-pink: #ff8fb1;
   --color-blue: #9db7ff;
   --color-mint: #8fd3a8;
@@ -142,6 +151,20 @@
 }
 
 @layer base {
+  /* Mode clair / sombre : color-scheme choisit la valeur de chaque light-dark() du thème.
+     Par défaut on suit le réglage du système. js/theme.js pose data-theme sur <html>
+     (choix du bouton du header, gardé d'une page à l'autre). Il règle aussi les éléments natifs
+     (cases à cocher, barres de défilement). */
+  :root {
+    color-scheme: light dark;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
   body {
     @apply bg-ink font-sans text-cream antialiased;
     overflow-x: clip; /* la carte swipe sort à translateX(140%) */
@@ -184,7 +207,7 @@
     @apply rounded-[10px] px-3.5 py-2.5 text-[15px] font-medium text-muted hover:text-accent-soft;
   }
   .nav-link[aria-current="page"] {
-    @apply font-semibold text-white hover:text-white;
+    @apply font-semibold text-cream hover:text-cream;
   }
 
   /* Liens du footer */
@@ -197,29 +220,44 @@
     @apply text-sm font-bold tracking-[1.5px] text-accent uppercase;
   }
 
-  /* Boutons (sur <a> ou <button>) */
+  /* Boutons (sur <a> ou <button>). Trois états, visibles sur le styleguide :
+     - survol (hover:) : la couleur change. Seulement avec une souris : Tailwind n'applique
+       hover: que sur les écrans qui savent survoler, sinon l'état resterait collé après un tap ;
+     - clic (active:) : le bouton s'enfonce (scale), aussi au doigt ;
+     - focus clavier (focus-visible:) : contour accent-soft, blanc sur les fonds accent.
+       focus-visible et pas focus : pas de contour quand on clique à la souris. */
   .btn {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-[14px] px-6 py-4 text-base font-bold transition-[filter] hover:brightness-110;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-[14px] px-6 py-4 text-base font-bold transition duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent-soft active:scale-[0.97];
   }
   .btn-sm {
     @apply rounded-xl px-5 py-3 text-[15px];
   }
+  /* Bouton rond avec seulement une icône (bouton du mode clair), avec .btn-outline.
+     Son nom pour les lecteurs d'écran va dans un <span class="sr-only">. */
+  .btn-icon {
+    @apply size-11 rounded-full p-0;
+  }
+  /* Survol plus foncé et pas plus clair : le texte blanc garde l'AA (6,2:1 sur accent-deep). */
   .btn-primary {
-    @apply bg-accent-strong text-white hover:text-white;
+    @apply bg-accent-strong text-white hover:bg-accent-deep hover:text-white active:bg-accent-deep;
   }
+  /* Teinte en cream : foncée en mode clair, claire en mode sombre. */
   .btn-outline {
-    @apply border border-line-input text-cream hover:text-cream;
+    @apply border border-line-input text-cream hover:border-cream/50 hover:bg-cream/8 hover:text-cream active:bg-cream/14;
   }
+  /* Sur fond accent : bg-night, sombre dans les deux modes ; au survol, l'accent transparaît. */
   .btn-dark {
-    @apply bg-ink text-white hover:text-white;
+    @apply bg-night text-white hover:bg-night/80 hover:text-white focus-visible:outline-white active:bg-night/70;
   }
+  /* Sur fond accent : se remplit de blanc au survol (accent-strong sur blanc : 4,9:1). */
   .btn-light-outline {
-    @apply border-2 border-white text-white hover:text-white;
+    @apply border-2 border-white text-white hover:bg-white hover:text-accent-strong focus-visible:outline-white;
   }
 
-  /* Avatars ronds (couleur en utilitaire : bg-pink, bg-blue, bg-mint) */
+  /* Avatars ronds (couleur en utilitaire : bg-pink, bg-blue, bg-mint).
+     text-night et pas text-ink : les pastels restent clairs en mode clair, le texte reste foncé. */
   .avatar {
-    @apply flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-ink;
+    @apply flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-night;
   }
   .avatar-lg {
     @apply size-22 border-4 border-surface-2 font-display text-[32px] font-extrabold;
