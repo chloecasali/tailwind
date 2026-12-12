@@ -8,7 +8,6 @@
       name="description"
       content="Une question, un bug, une idée ? Écris à l'équipe MovieMate."
     />
-    <!-- couleur de la barre du navigateur mobile, selon le mode du système -->
     <meta
       name="theme-color"
       content="#0F0E13"
@@ -19,8 +18,8 @@
       content="#FAF8F5"
       media="(prefers-color-scheme: light)"
     />
-    <!-- sans defer, avant les feuilles de style : le mode choisi s'applique avant l'affichage -->
     <script src="js/theme.js"></script>
+    <script src="js/menu.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -31,7 +30,6 @@
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <!-- HEADER : Eva — identique dans les 3 pages, sauf aria-current. Ne pas modifier : message à A. -->
     <a
       href="#contenu"
       class="sr-only rounded-xl bg-cream px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50"
@@ -70,19 +68,55 @@
             >MovieMate</span
           >
         </a>
-        <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu"
+          class="peer group btn btn-outline btn-icon md:hidden noscript:hidden"
+        >
+          <span class="sr-only">Menu</span>
+          <svg
+            class="group-aria-expanded:hidden"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg
+            class="hidden group-aria-expanded:block"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+        <div
+          id="menu"
+          class="flex flex-wrap items-center gap-2 max-md:hidden max-md:w-full max-md:flex-col max-md:items-stretch max-md:peer-aria-expanded:flex noscript:flex"
+        >
           <a href="./" class="nav-link">Accueil</a>
           <a href="fonctionnalites.html" class="nav-link">Fonctionnalités</a>
           <a href="contact.html" class="nav-link" aria-current="page"
             >Contact</a
           >
-          <!-- mode clair / sombre (js/theme.js) : aria-pressed="true" = mode clair.
-               L'icône montre le mode actuel : lune en sombre, soleil en clair. -->
           <button
             id="theme-toggle"
             type="button"
             aria-pressed="false"
-            class="group btn btn-outline btn-icon ml-2"
+            class="group btn btn-outline btn-icon max-md:self-start md:ml-2"
           >
             <span class="sr-only">Mode clair</span>
             <svg
@@ -117,18 +151,14 @@
               />
             </svg>
           </button>
-          <a href="./#telecharger" class="btn btn-primary btn-sm ml-2"
+          <a href="./#telecharger" class="btn btn-primary btn-sm md:ml-2"
             >Télécharger l'app</a
           >
         </div>
       </nav>
     </header>
-    <!-- /HEADER -->
 
     <main id="contenu">
-      <!-- CONTENU : Chloé — tout ce qui est dans <main> appartient au propriétaire de la page. -->
-
-      <!-- intro + canaux (MM-08) à gauche, formulaire (MM-09) à droite ; une seule colonne sous lg -->
       <section
         class="container-page grid items-start gap-12 pt-16 pb-24 md:pt-26 lg:grid-cols-[5fr_6fr] lg:pb-30"
       >
@@ -208,12 +238,6 @@
         </div>
 
         <div class="rounded-3xl border border-line bg-surface p-6 md:p-8">
-          <!-- Validation : celle du navigateur (required, type="email" + pattern qui exige un point
-               après le @). Les messages sous les champs s'affichent en CSS avec :user-invalid
-               (variante user-invalid:), donc seulement après que la personne a touché au champ ou tenté d'envoyer.
-               Envoi SIMULÉ : js/contact.js n'envoie rien, il affiche l'écran « envoyé » dès que le formulaire
-               est valide (pas de serveur sur GitHub Pages). method/data-netlify/form-name restent pour
-               le jour où le site passe sur Netlify Forms. -->
           <form
             id="contact-form"
             name="contact"
@@ -349,7 +373,6 @@
               </p>
             </div>
 
-            <!-- grille : la case et le message d'erreur doivent être frères pour peer-user-invalid: -->
             <div class="grid grid-cols-[auto_1fr] items-start gap-x-3 gap-y-2">
               <input
                 id="consentement"
@@ -383,7 +406,6 @@
             </button>
           </form>
 
-          <!-- écran « envoyé » : affiché par contact.js (attribut hidden, pas de classe ajoutée en JS) -->
           <div id="contact-sent" hidden class="flex flex-col items-start gap-4">
             <span
               class="flex size-13 items-center justify-center rounded-2xl bg-accent/14 text-accent-soft"
@@ -424,13 +446,6 @@
         </div>
       </section>
 
-      <!-- FAQ (MM-10) : <details>/<summary>, zéro JS. Pas d'overflow-hidden sur <details> :
-           il couperait le contour de focus du <summary>.
-           Animation : la réponse vit dans ::details-content (variante details-content:), qui passe
-           de h-0 à h-auto avec un fondu. interpolate-size (sur la liste) permet d'animer jusqu'à auto ;
-           content-visibility en allow-discrete garde la réponse visible pendant la fermeture.
-           Navigateur sans interpolate-size : la hauteur change d'un coup, le fondu reste.
-           motion-safe: : pas d'animation si le système demande moins de mouvement. -->
       <section class="container-page pb-28" aria-labelledby="faq-title">
         <div class="flex max-w-3xl flex-col gap-8">
           <div class="flex flex-col gap-4">
@@ -577,7 +592,6 @@
       <script src="js/contact.js" defer></script>
     </main>
 
-    <!-- FOOTER : Eva — identique dans les 3 pages, sauf le lien de la page courante (retiré). -->
     <footer class="border-t border-line">
       <div
         class="container-page flex flex-wrap items-center justify-between gap-5 py-12 text-sm text-subtle"
@@ -594,6 +608,5 @@
         <span>© 2026 MovieMate</span>
       </div>
     </footer>
-    <!-- /FOOTER -->
   </body>
 </html>

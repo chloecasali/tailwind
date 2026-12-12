@@ -8,7 +8,6 @@
       name="description"
       content="Recherche, playlists partagées, match à plusieurs : tout ce qu'il faut pour choisir le film du soir sans débat."
     />
-    <!-- couleur de la barre du navigateur mobile, selon le mode du système -->
     <meta
       name="theme-color"
       content="#0F0E13"
@@ -19,8 +18,8 @@
       content="#FAF8F5"
       media="(prefers-color-scheme: light)"
     />
-    <!-- sans defer, avant les feuilles de style : le mode choisi s'applique avant l'affichage -->
     <script src="js/theme.js"></script>
+    <script src="js/menu.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -31,7 +30,6 @@
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <!-- HEADER : Eva — identique dans les 3 pages, sauf aria-current. Ne pas modifier : message à A. -->
     <a
       href="#contenu"
       class="sr-only rounded-xl bg-cream px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50"
@@ -70,19 +68,55 @@
             >MovieMate</span
           >
         </a>
-        <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu"
+          class="peer group btn btn-outline btn-icon md:hidden noscript:hidden"
+        >
+          <span class="sr-only">Menu</span>
+          <svg
+            class="group-aria-expanded:hidden"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg
+            class="hidden group-aria-expanded:block"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+        <div
+          id="menu"
+          class="flex flex-wrap items-center gap-2 max-md:hidden max-md:w-full max-md:flex-col max-md:items-stretch max-md:peer-aria-expanded:flex noscript:flex"
+        >
           <a href="./" class="nav-link">Accueil</a>
           <a href="fonctionnalites.html" class="nav-link" aria-current="page"
             >Fonctionnalités</a
           >
           <a href="contact.html" class="nav-link">Contact</a>
-          <!-- mode clair / sombre (js/theme.js) : aria-pressed="true" = mode clair.
-               L'icône montre le mode actuel : lune en sombre, soleil en clair. -->
           <button
             id="theme-toggle"
             type="button"
             aria-pressed="false"
-            class="group btn btn-outline btn-icon ml-2"
+            class="group btn btn-outline btn-icon max-md:self-start md:ml-2"
           >
             <span class="sr-only">Mode clair</span>
             <svg
@@ -117,13 +151,12 @@
               />
             </svg>
           </button>
-          <a href="./#telecharger" class="btn btn-primary btn-sm ml-2"
+          <a href="./#telecharger" class="btn btn-primary btn-sm md:ml-2"
             >Télécharger l'app</a
           >
         </div>
       </nav>
     </header>
-    <!-- /HEADER -->
 
     <main id="contenu">
       <section
@@ -141,7 +174,6 @@
         </p>
       </section>
 
-      <!-- GRILLE DES 6 CARTES -->
       <section class="container-page pb-28">
         <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           <article
@@ -528,7 +560,6 @@
       </section>
     </main>
 
-    <!-- FOOTER : Eva — identique dans les 3 pages. -->
     <footer class="border-t border-line">
       <div
         class="container-page flex flex-wrap items-center justify-between gap-5 py-12 text-sm text-subtle"
@@ -545,6 +576,5 @@
         <span>© 2026 MovieMate</span>
       </div>
     </footer>
-    <!-- /FOOTER -->
   </body>
 </html>

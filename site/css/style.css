@@ -237,9 +237,6 @@
   }
 }
 @layer utilities {
-  .visible {
-    visibility: visible;
-  }
   .sr-only {
     position: absolute;
     width: 1px;
@@ -305,9 +302,6 @@
   .-ml-3\.5 {
     margin-left: calc(var(--spacing) * -3.5);
   }
-  .ml-2 {
-    margin-left: calc(var(--spacing) * 2);
-  }
   .flex {
     display: flex;
   }
@@ -352,9 +346,6 @@
     width: calc(var(--spacing) * 16);
     height: calc(var(--spacing) * 16);
   }
-  .h-0 {
-    height: 0px;
-  }
   .h-9 {
     height: calc(var(--spacing) * 9);
   }
@@ -378,9 +369,6 @@
   }
   .h-96 {
     height: calc(var(--spacing) * 96);
-  }
-  .h-auto {
-    height: auto;
   }
   .min-h-16 {
     min-height: calc(var(--spacing) * 16);
@@ -1015,6 +1003,12 @@
   :is(:where(.group):is([open], :popover-open, :open) .group-open\:text-white) {
     color: var(--color-white);
   }
+  :is(:where(.group)[aria-expanded="true"] .group-aria-expanded\:block) {
+    display: block;
+  }
+  :is(:where(.group)[aria-expanded="true"] .group-aria-expanded\:hidden) {
+    display: none;
+  }
   :is(:where(.group)[aria-pressed="true"] .group-aria-pressed\:block) {
     display: block;
   }
@@ -1110,6 +1104,26 @@
       opacity: 0%;
     }
   }
+  @media (width < 48rem) {
+    .max-md\:hidden {
+      display: none;
+    }
+    .max-md\:w-full {
+      width: 100%;
+    }
+    .max-md\:flex-col {
+      flex-direction: column;
+    }
+    .max-md\:items-stretch {
+      align-items: stretch;
+    }
+    .max-md\:self-start {
+      align-self: flex-start;
+    }
+    :is(:where(.peer)[aria-expanded="true"] ~ .max-md\:peer-aria-expanded\:flex) {
+      display: flex;
+    }
+  }
   @media (width >= 40rem) {
     .sm\:top-48 {
       top: calc(var(--spacing) * 48);
@@ -1128,6 +1142,12 @@
     }
   }
   @media (width >= 48rem) {
+    .md\:ml-2 {
+      margin-left: calc(var(--spacing) * 2);
+    }
+    .md\:hidden {
+      display: none;
+    }
     .md\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1224,6 +1244,14 @@
     .xl\:text-7xl {
       font-size: var(--text-7xl);
       line-height: var(--tw-leading, var(--text-7xl--line-height));
+    }
+  }
+  @media (scripting: none) {
+    .noscript\:flex {
+      display: flex;
+    }
+    .noscript\:hidden {
+      display: none;
     }
   }
   .\[\&\:\:-webkit-details-marker\]\:hidden::-webkit-details-marker {

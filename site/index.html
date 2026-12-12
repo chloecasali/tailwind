@@ -8,7 +8,6 @@
       name="description"
       content="Rassemble les films que tu veux voir dans des playlists, partage-les avec tes proches, puis swipez ensemble jusqu'au match."
     />
-    <!-- couleur de la barre du navigateur mobile, selon le mode du système -->
     <meta
       name="theme-color"
       content="#0F0E13"
@@ -19,8 +18,8 @@
       content="#FAF8F5"
       media="(prefers-color-scheme: light)"
     />
-    <!-- sans defer, avant les feuilles de style : le mode choisi s'applique avant l'affichage -->
     <script src="js/theme.js"></script>
+    <script src="js/menu.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -31,7 +30,6 @@
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <!-- HEADER : Eva — identique dans les 3 pages, sauf aria-current. Ne pas modifier : message à Eva. -->
     <a
       href="#contenu"
       class="sr-only rounded-xl bg-cream px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50"
@@ -70,17 +68,53 @@
             >MovieMate</span
           >
         </a>
-        <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu"
+          class="peer group btn btn-outline btn-icon md:hidden noscript:hidden"
+        >
+          <span class="sr-only">Menu</span>
+          <svg
+            class="group-aria-expanded:hidden"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg
+            class="hidden group-aria-expanded:block"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+        <div
+          id="menu"
+          class="flex flex-wrap items-center gap-2 max-md:hidden max-md:w-full max-md:flex-col max-md:items-stretch max-md:peer-aria-expanded:flex noscript:flex"
+        >
           <a href="./" class="nav-link" aria-current="page">Accueil</a>
           <a href="fonctionnalites.html" class="nav-link">Fonctionnalités</a>
           <a href="contact.html" class="nav-link">Contact</a>
-          <!-- mode clair / sombre (js/theme.js) : aria-pressed="true" = mode clair.
-               L'icône montre le mode actuel : lune en sombre, soleil en clair. -->
           <button
             id="theme-toggle"
             type="button"
             aria-pressed="false"
-            class="group btn btn-outline btn-icon ml-2"
+            class="group btn btn-outline btn-icon max-md:self-start md:ml-2"
           >
             <span class="sr-only">Mode clair</span>
             <svg
@@ -115,21 +149,15 @@
               />
             </svg>
           </button>
-          <a href="./#telecharger" class="btn btn-primary btn-sm ml-2"
+          <a href="./#telecharger" class="btn btn-primary btn-sm md:ml-2"
             >Télécharger l'app</a
           >
         </div>
       </nav>
     </header>
-    <!-- /HEADER -->
 
     <main id="contenu">
-      <!-- CONTENU : Kerim — tout ce qui est dans <main> appartient au propriétaire de la page. -->
-
-      <!-- overflow-x-clip : coupe la carte qui sort à translateX(140 %) sans rendre la page défilable.
-           Celui du body ne suffit pas : le navigateur le reporte sur la fenêtre et le traite comme hidden. -->
       <div class="overflow-x-clip">
-        <!-- hero : texte à gauche, illustration à droite à partir de lg -->
         <section
           class="container-page grid gap-20 py-16 lg:grid-cols-5 lg:items-center lg:gap-16 lg:py-24"
         >
@@ -150,7 +178,6 @@
               Rassemble les films que tu veux voir dans des playlists,
               partage-les avec tes proches, puis swipez ensemble jusqu'au match.
             </p>
-            <!-- id visé par le bouton « télécharger l'app » du header -->
             <div id="telecharger" class="mt-8 flex flex-wrap gap-3">
               <a href="#" class="btn btn-primary">Télécharger sur iPhone</a>
               <a href="#" class="btn btn-outline">Sur Android</a>
@@ -158,14 +185,11 @@
             <p class="mt-6 text-sm text-subtle">Gratuit · [DISPONIBILITÉ]</p>
           </div>
 
-          <!-- illustration décorative, ignorée par les lecteurs d'écran.
-               scheme-dark text-cream : c'est une carte de l'app, elle reste sombre en mode clair. -->
           <div
             aria-hidden="true"
             class="flex justify-center text-cream scheme-dark lg:col-span-2"
           >
             <div class="relative h-96 w-64 sm:h-112 sm:w-80">
-              <!-- cartes du fond, penchées de chaque côté (couleurs de la maquette) -->
               <div
                 class="absolute inset-0 -translate-x-7 -rotate-8 rounded-3xl bg-[#1F5C5C]"
               ></div>
@@ -173,7 +197,6 @@
                 class="absolute inset-0 translate-x-5.5 rotate-5 rounded-3xl bg-[#7A4A2E]"
               ></div>
 
-              <!-- carte du dessus : part à droite puis revient, en boucle -->
               <div
                 class="absolute inset-0 flex animate-swipe flex-col overflow-hidden rounded-3xl bg-[#2E4A7A] shadow-2xl motion-reduce:animate-none"
               >
@@ -188,8 +211,6 @@
                       >Drame</span
                     >
                   </div>
-                  <!-- pas de -rotate ici, l'animation penche déjà le tampon.
-                     Mouvement réduit : masqué, sinon il resterait affiché tout droit sur la carte. -->
                   <span
                     class="absolute top-18 right-6 animate-stamp rounded-lg border-3 border-accent bg-ink/60 px-3.5 py-1.5 font-display text-3xl font-extrabold text-accent motion-reduce:animate-none motion-reduce:opacity-0"
                     >J'ADORE</span
@@ -207,9 +228,6 @@
                 </div>
               </div>
 
-              <!-- bulle qui dépasse à gauche de la pile, sans cacher de texte de la carte :
-                   à partir de sm, dans le vide de l'affiche entre le tampon et le grand titre ;
-                   en dessous, la carte est trop petite (titre sur deux lignes) : au-dessus, sur le coin. -->
               <div
                 class="absolute -top-12 -left-6 flex animate-float items-center gap-2.5 rounded-2xl bg-cream py-3 pr-4 pl-3 text-ink shadow-2xl motion-reduce:animate-none sm:top-48 sm:-left-9"
               >
@@ -221,13 +239,11 @@
         </section>
       </div>
 
-      <!-- bandeau de titres décoratif, sur toute la largeur -->
       <div
         aria-hidden="true"
         class="overflow-hidden border-y border-line py-5.5"
       >
         <div class="flex w-max animate-marquee motion-reduce:animate-none">
-          <!-- l'espace est dans le pr-12 de chaque titre, pas dans un gap, pour que -50 % tombe pile sur la 2e liste -->
           <span
             class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
             >Past Lives<span class="size-2.5 rounded-full bg-accent"></span
@@ -262,7 +278,6 @@
             class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
             >Prisoners<span class="size-2.5 rounded-full bg-accent"></span
           ></span>
-          <!-- même liste une seconde fois : quand elle arrive au début, l'animation repart sans saut -->
           <span
             class="flex items-center gap-12 pr-12 font-display text-3xl font-bold whitespace-nowrap text-faint"
             >Past Lives<span class="size-2.5 rounded-full bg-accent"></span
@@ -300,7 +315,6 @@
         </div>
       </div>
 
-      <!-- comment ça marche : grille auto-fit de 280 px, une colonne à 375 px, trois sur grand écran -->
       <section class="container-page flex flex-col gap-14 py-24 lg:py-30">
         <div class="flex max-w-2xl flex-col gap-4">
           <p class="eyebrow">Comment ça marche</p>
@@ -357,13 +371,10 @@
         </ol>
       </section>
 
-      <!-- mode match : deux colonnes en flex-wrap, le visuel passe au-dessus du texte sous ~900 px.
-           Pas d'overflow-hidden sur les parents : le halo de pulse-ring est une box-shadow. -->
       <section class="container-page pb-24 lg:pb-30">
         <div
           class="flex flex-wrap items-center gap-8 rounded-4xl bg-surface-2 p-6 md:p-10"
         >
-          <!-- visuel décoratif, ignoré par les lecteurs d'écran -->
           <div
             aria-hidden="true"
             class="flex flex-[1_1_340px] flex-col items-center gap-6 py-6 text-center"
@@ -414,9 +425,6 @@
         </div>
       </section>
 
-      <!-- bandeau final : section pleine largeur, conteneur à l'intérieur.
-           bg-accent-strong et pas bg-accent : le texte blanc de .btn-light-outline (16 px) n'atteint l'AA
-           que sur accent-strong (4,9:1 contre 3,9:1). -->
       <section class="bg-accent-strong text-white">
         <div
           class="container-page flex flex-wrap items-center justify-between gap-8 py-24"
@@ -434,7 +442,6 @@
       </section>
     </main>
 
-    <!-- FOOTER : Eva — identique dans les 3 pages, sauf le lien de la page courante (retiré). -->
     <footer class="border-t border-line">
       <div
         class="container-page flex flex-wrap items-center justify-between gap-5 py-12 text-sm text-subtle"
@@ -451,6 +458,5 @@
         <span>© 2026 MovieMate</span>
       </div>
     </footer>
-    <!-- /FOOTER -->
   </body>
 </html>
